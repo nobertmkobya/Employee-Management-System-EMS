@@ -9,7 +9,9 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 @Getter
 @Setter
@@ -28,4 +30,8 @@ public class Department extends BaseEntity {
     @OneToMany(mappedBy = "department")
     @JsonIgnoreProperties("department")
     private List<Employee> employees = new ArrayList<>();
+
+    @OneToMany(mappedBy = "department")
+    private Set<Role> roles = new HashSet<>();
+
 }

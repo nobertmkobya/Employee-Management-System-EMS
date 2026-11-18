@@ -8,6 +8,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.HashSet;
+import java.util.Set;
+
 @Entity
 @Table(name = "roles")
 @Getter
@@ -27,4 +30,8 @@ public class Role {
     @JoinColumn(name = "department_id", referencedColumnName = "id")
     @JsonIgnoreProperties("role")
     private Department department;
+
+
+    @ManyToMany(mappedBy = "roles")
+    private Set<Employee> employees = new HashSet<>();
 }
