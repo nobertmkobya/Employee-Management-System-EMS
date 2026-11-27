@@ -11,4 +11,6 @@ public class EmployeeResponseDto {
     private Long department_id;
     private String departmentName;
     private String departmentDescription;
+    private String roleName;
+    private String roleDescription;
 }
